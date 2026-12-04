@@ -28,7 +28,7 @@ Decompose a set of changes into as many very small, maximally independent Pull R
 Report the result in this exact order:
 
 1. **Visual PR dependency tree.**
-   - If there are dependencies between PRs, render a visual ASCII tree of the created PRs showing the full dependency structure (whether a single tree with branches, multiple independent trees, etc., plus any standalone PRs), labeling each node with the PR `#number` / URL, Linear ID, and a short title.
+   - If there are dependencies between PRs, render a visual ASCII tree of the created PRs showing the full dependency structure (whether a single tree with branches, multiple independent trees, etc., plus any standalone PRs). Label each node with **only** the PR `#number` and its Linear issue ID (e.g. `#4781 [ONB-4932]`)—no titles or URLs in the tree so lines stay compact and never wrap.
    - If all PRs are completely independent directly against the default branch, do not draw a tree—simply state that all PRs are independent directly against `main` (or the default branch).
 2. **PRs to start with.**
    - List the "base" PRs that have no upstream PR dependencies (ready to review and merge first—both foundational PRs that unblock downstream ones and standalone independent PRs), with their PR URL, Linear ID, and short description (indicating which ones unblock other PRs).
