@@ -122,8 +122,6 @@
     },
   },
 
-  "plugins": ["opencode-claude-auth-v2@latest"],
-
   "providers": {
     "openrouter": {
       "models": {
