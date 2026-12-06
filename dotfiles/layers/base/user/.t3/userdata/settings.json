@@ -6,15 +6,15 @@
     },
     {
       "provider": "opencode",
-      "model": "openai/gpt-6-astra-fast"
-    },
-    {
-      "provider": "opencode",
       "model": "openai/gpt-6-astra"
     },
     {
       "provider": "opencode",
       "model": "anthropic/claude-opus-5-5"
+    },
+    {
+      "provider": "opencode",
+      "model": "claude-agent/opus"
     }
   ],
   "providerModelPreferences": {
@@ -34,7 +34,7 @@
   "defaultAutoPull": true,
   "defaultModelSelection": {
     "instanceId": "opencode",
-    "model": "anthropic/claude-opus-5-5",
+    "model": "claude-agent/opus",
     "options": [
       {
         "id": "variant",
@@ -43,9 +43,11 @@
     ]
   },
   "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
   "enableAgentDeviceAccess": true,
   "enableDeviceSupport": true,
   "deviceOnboardingCompleted": true,
+  "githubStarPromptDismissed": true,
   "sidebarAutoSettleAfterDays": null,
   "idleCompaction": "onReturn",
   "backgroundActivity": {
@@ -81,6 +83,7 @@
     "codex": {
       "driver": "codex",
       "enabled": true,
+      "usageAccess": "allowed",
       "config": {
         "binaryPath": "codex",
         "homePath": "",
@@ -93,7 +96,18 @@
     "opencode": {
       "driver": "opencode",
       "displayName": "OpenCode",
-      "enabled": true
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "usageAccess": "allowed"
     }
   }
 }
