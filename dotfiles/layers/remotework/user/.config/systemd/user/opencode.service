@@ -1,0 +1,12 @@
+[Unit]
+Description=Start OpenCode behind Tailscale Serve
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=PATH=%h/.opencode/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStartPre=/bin/sh -ec 'test "$(opencode service get hostname)" = 127.0.0.1 || opencode service set hostname 127.0.0.1'
+ExecStart=%h/.opencode/bin/opencode service start
+
+[Install]
+WantedBy=default.target
