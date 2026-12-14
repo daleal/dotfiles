@@ -3,14 +3,14 @@ name: commit
 description: Proposes a commit plan. Use when you need to plan, propose or create git commits.
 ---
 
-# Committing Staged Changes
+# Committing Changes
 
-Propose a git commit plan for all of the currently staged changes.
+Propose a git commit plan for the current changes.
 
 ## Steps
 
-1. Run `git diff --cached --stat` to see which files are staged. If nothing is staged, stop and tell the user.
-2. Run `git diff --cached` to understand what actually changed.
+1. Run `git status` and `git diff HEAD --stat` to see which files changed (staged, unstaged and untracked). If there are no changes, stop and tell the user.
+2. Run `git diff HEAD` (and read untracked files) to understand what actually changed.
 3. Use this to write messages that explains WHY, not just WHAT.
 4. Wait for user approval. If rejected, revise.
 5. After committing, ask whether to push to the remote.
@@ -21,7 +21,7 @@ Propose a git commit plan for all of the currently staged changes.
 - Each commit is expected to be reviewed in isolation by the team. Our **main goal** is to make it easy to review and understand each commit.
 - Implementation and tests should always go in the same commit. Split by feature area, not by file type.
 - Changes within a single file CAN and SHOULD be split across multiple commits if they address different concerns (e.g., two distinct fixes, a feature + a refactor, separate logical changes). Do NOT treat "same file" as a reason to group changes into one commit.
-- Each commit must be self-consistent: do NOT reference props, functions, types, or APIs that are introduced in a later commit. If a file needs to be `git add`ed to allow for a self-consistent git commit plan, ask the user to stage it before proposing the commit plan.
+- Each commit must be self-consistent: do NOT reference props, functions, types, or APIs that are introduced in a later commit.
 - Commits should be written in English.
 - Commits should look like:
   - A single, concise conventional-commit subject line: `<type>(<scope>): <description>` (common types: `feat`, `fix`, `refactor`, `test`, `docs`, `ci`, `chore`)
@@ -33,6 +33,5 @@ Propose a git commit plan for all of the currently staged changes.
 
 ## Safety
 
-- Only commit what is already staged — NEVER `git add` files on the user's behalf unless they approve adding them for self-consistency.
 - NEVER push unless the user explicitly says to.
 - NEVER amend existing commits unless asked.
